@@ -1,0 +1,6 @@
+# Her satır bir indirme linkidir. Biçim:
+# kod ; başlık ; indirme linki ; videonun linki
+# (araya | yerine ; da yazabilirsiniz. / olmaz, çünkü linklerin içinde var)
+# Satırın başına # koyarsan o satır görünmez.
+# Sayfa adresi: https://KULLANICIADI.github.io/REPOADI/?k=kod
+manos ; ManOs Player ; https://github.com/osmanek93/manos-kurulum/releases/latest/download/ManOs-Kurulum.apk ; https://youtu.be/XGgh0P0hxEc

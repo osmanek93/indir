@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>İndirme</title>
+<style>body{margin:0;background:#150A33;color:#f4f0ff;font:16px system-ui,sans-serif;text-align:center;padding:60px 16px}</style></head>
+<body><p>Yükleniyor…</p>
+<script>
+// GitHub Pages bilinmeyen adreslerde bu sayfayı açar; adres (/repo/kod) değişmeden ana sayfa gösterilir.
+(function(){
+  var p=location.pathname.split('/').filter(Boolean);
+  var gh=/\.github\.io$/.test(location.hostname);
+  var base=gh&&p.length?'/'+p[0]+'/':'/';
+  fetch(base+'index.html',{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    document.open();document.write(t);document.close();
+  }).catch(function(){document.body.textContent='Sayfa yüklenemedi. Yenileyin.';});
+})();
+</script></body></html>

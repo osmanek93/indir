@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İndirme</title>
+<style>
+  :root{--bg:#150A33;--bg2:#2a1260;--card:#ffffff14;--line:#ffffff26;--text:#f4f0ff;--muted:#bdb2e0;--accent:#E53935;--accent2:#ff6a5f}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+    background:var(--bg) radial-gradient(1200px 600px at 50% -10%,var(--bg2),var(--bg)) no-repeat;min-height:100vh}
+  main{max-width:640px;margin:0 auto;padding:40px 16px 56px}
+  h1{font-size:28px;line-height:1.15;margin:0 0 8px;text-align:center}
+  .sub{margin:0 auto 26px;text-align:center;color:var(--muted)}
+  .btn{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:18px;padding:18px 20px;
+    border-radius:16px;background:linear-gradient(180deg,var(--accent2),var(--accent));box-shadow:0 10px 28px #e5393566}
+  .btn.off{background:#ffffff1f;box-shadow:none;color:var(--muted);pointer-events:none}
+  .gate{display:grid;gap:10px;margin:0 0 14px}
+  .step{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:700}
+  .step .t{flex:1}
+  .step .t small{display:block;color:var(--muted);font-size:13px}
+  .step .s{flex:none;font-size:13px;color:var(--muted);min-width:3.5em;text-align:right}
+  .step.done{border-color:#4cd98a88}
+  .step.done .n{background:#2fbf71}
+  .step.done .s{color:#7ff0b0}
+  .list a{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px;margin-bottom:10px;font-weight:600}
+  .note{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<main id="app"><p class="sub">Yükleniyor…</p></main>
+<script>
+(function(){
+  // ► Kanal adresin (abone ol düğmesi buraya gider)
+  var KANAL='https://www.youtube.com/@ekiciosman?sub_confirmation=1';
+  var BEKLE=10; // saniye
+  var app=document.getElementById('app');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+  function ok(u){return /^https?:\/\//i.test(u||'');}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+
+  function parse(t){
+    var r=[];
+    t.split(/\r?\n/).forEach(function(l){
+      l=l.trim(); if(!l||l.charAt(0)==='#')return;
+      var p=l.split(/\s*[|;]\s*/).map(function(x){return x.trim();});
+      if(p.length<3||!ok(p[2]))return;
+      r.push({k:p[0],title:p[1],url:p[2],video:ok(p[3])?p[3]:''});
+    });
+    return r;
+  }
+
+  function list(items,base){
+    app.textContent='';
+    app.appendChild(el('h1','','İndirmeler'));
+    app.appendChild(el('p','sub','Bir uygulama seçin'));
+    var d=el('div','list');
+    items.forEach(function(i){var a=el('a','',i.title);a.href=base+encodeURIComponent(i.k);d.appendChild(a);});
+    app.appendChild(d);
+  }
+
+  function gate(it){
+    app.textContent='';
+    app.appendChild(el('h1','',it.title));
+    app.appendChild(el('p','sub','İndirmek için 3 adımı tamamlayın'));
+    var g=el('div','gate'); app.appendChild(g);
+    var dl=el('a','btn off','🔒 İndirmek için 3 adımı da yapın'); dl.href='#';
+    var steps=[
+      {key:'sub',  title:'Kanala abone ol', sub:'YouTube kanalım', href:KANAL},
+      {key:'watch',title:'Videoyu izle',    sub:'Açılan videoyu izleyin', href:it.video||KANAL},
+      {key:'like', title:'Videoyu beğen',   sub:'Videonun altındaki 👍 düğmesine dokunun', href:it.video||KANAL}
+    ];
+    var done={};
+    function all(){return steps.every(function(s){return done[s.key];});}
+    function refresh(){ if(all()){dl.className='btn';dl.href=it.url;dl.textContent='⬇ İndir';} }
+    steps.forEach(function(s,i){
+      // abone adımı bütün indirmelerde ortak hatırlanır, diğerleri indirmeye özel
+      var sk=s.key==='sub'?'g_sub':'g_'+it.k+'_'+s.key;
+      var a=el('a','step'); a.href=s.href; a.target='_blank'; a.rel='noopener';
+      a.appendChild(el('span','n',String(i+1)));
+      var t=el('span','t',s.title); t.appendChild(el('small','',s.sub)); a.appendChild(t);
+      var st=el('span','s','Aç'); a.appendChild(st);
+      function mark(){done[s.key]=true;store(sk,'1');a.classList.add('done');st.textContent='✓';refresh();}
+      if(store(sk)==='1'){mark();}
+      else{
+        var run=false;
+        a.addEventListener('click',function(){
+          if(run||done[s.key])return; run=true;
+          var c=BEKLE; st.textContent=c+' sn';
+          var iv=setInterval(function(){c--; if(c<=0){clearInterval(iv);mark();} else st.textContent=c+' sn';},1000);
+        });
+      }
+      g.appendChild(a);
+    });
+    dl.addEventListener('click',function(e){if(!all())e.preventDefault();});
+    app.appendChild(dl);
+    app.appendChild(el('p','note','Adımlar yapıldıktan sonra indirme düğmesi açılır.'));
+    refresh();
+  }
+
+  // Adres biçimleri: /REPO/kod  ya da  /REPO/?k=kod
+  var parts=location.pathname.split('/').filter(Boolean);
+  var gh=/\.github\.io$/.test(location.hostname);
+  var base=gh&&parts.length?'/'+parts[0]+'/':'/';
+  var rest=parts.slice(gh?1:0);
+  var k=new URLSearchParams(location.search).get('k');
+  if(!k&&rest[0]&&rest[0]!=='index.html'&&rest[0]!=='404.html'){try{k=decodeURIComponent(rest[0]);}catch(e){k=rest[0];}}
+  fetch(base+'linkler.txt',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    var items=parse(t);
+    if(!k) return list(items,base);
+    var it=items.filter(function(x){return x.k===k;})[0];
+    if(it) gate(it);
+    else{app.textContent='';app.appendChild(el('h1','','Bulunamadı'));app.appendChild(el('p','sub','Bu indirme linki geçerli değil.'));}
+  }).catch(function(){app.textContent='';app.appendChild(el('p','sub','Liste yüklenemedi. Sayfayı yenileyin.'));});
+})();
+</script>
+</body>
+</html>
