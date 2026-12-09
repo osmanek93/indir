@@ -6,3 +6,4 @@
 manos ; ManOs Player ; https://github.com/osmanek93/manos-kurulum/releases/latest/download/ManOs-Kurulum.apk ; https://youtu.be/XGgh0P0hxEc
 liste ; Kanal Listesi ; https://manos.oekici328.workers.dev ; https://youtu.be/KtipMDdKbno
 list ; Kanallar ; https://apps.apple.com/tr/app/telecar/id6824923408?l=tr ; https://youtu.be/uwykD1_haCE
+mola ; Mola APK ; https://claude.ai/artifact/J4Nmn2k3jqWkuyVTeXzjJh ; https://youtu.be/ki451O8hIrk
