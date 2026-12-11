@@ -29,6 +29,7 @@
   .list a{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);
     border-radius:14px;padding:16px;margin-bottom:10px;font-weight:600}
   .note{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
+  .warn{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fde68a;font-size:14px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -67,6 +68,7 @@
     app.textContent='';
     app.appendChild(el('h1','',it.title));
     app.appendChild(el('p','sub','İndirmek için 3 adımı tamamlayın'));
+    app.appendChild(el('p','warn','⚠️ Kilit açılmıyorsa: bu sayfayı Chrome tarayıcısında açın. YouTube, Instagram, Telegram gibi uygulamaların içinde açılan sayfalarda adımlar çalışmayabilir. (Sağ üstteki ⋮ → "Tarayıcıda aç".)'));
     var g=el('div','gate'); app.appendChild(g);
     var dl=el('a','btn off','🔒 İndirmek için 3 adımı da yapın'); dl.href='#';
     var steps=[
